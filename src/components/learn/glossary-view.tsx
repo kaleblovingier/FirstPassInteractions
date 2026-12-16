@@ -23,17 +23,17 @@ export function GlossaryView() {
       <a href="#terms" className="skip-link">Skip to the terms</a>
       <nav
         aria-label="Primary pages"
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted print:hidden"
+        className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted print:hidden"
       >
-        <a href="/" className="underline underline-offset-2 hover:text-fg">Desk</a>
+        <a href="/" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">Desk</a>
         <span aria-hidden="true">·</span>
-        <a href="/pairs" className="underline underline-offset-2 hover:text-fg">All pairs</a>
+        <a href="/pairs" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">All pairs</a>
         <span aria-hidden="true">·</span>
-        <a href="/enzymes" className="underline underline-offset-2 hover:text-fg">All enzymes</a>
+        <a href="/enzymes" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">All enzymes</a>
         <span aria-hidden="true">·</span>
-        <a href="/methodology" className="underline underline-offset-2 hover:text-fg">Methodology</a>
+        <a href="/methodology" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">Methodology</a>
         <span aria-hidden="true">·</span>
-        <a href="/practice" className="underline underline-offset-2 hover:text-fg">Practice</a>
+        <a href="/practice" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">Practice</a>
       </nav>
       <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
         Reference lexicon · Clinical pharmacology terminology

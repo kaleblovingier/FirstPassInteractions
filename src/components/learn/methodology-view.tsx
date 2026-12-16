@@ -97,29 +97,29 @@ export function MethodologyView() {
 
       <nav
         aria-label="Primary pages"
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted"
+        className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted"
       >
-        <a href="/" className="underline underline-offset-2 hover:text-fg">
+        <a href="/" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Desk
         </a>
         <span aria-hidden="true">·</span>
-        <a href="/pairs" className="underline underline-offset-2 hover:text-fg">
+        <a href="/pairs" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Pairs
         </a>
         <span aria-hidden="true">·</span>
-        <a href="/enzymes" className="underline underline-offset-2 hover:text-fg">
+        <a href="/enzymes" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Enzymes
         </a>
         <span aria-hidden="true">·</span>
-        <a href="/glossary" className="underline underline-offset-2 hover:text-fg">
+        <a href="/glossary" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Glossary
         </a>
         <span aria-hidden="true">·</span>
-        <a href="/sources" className="underline underline-offset-2 hover:text-fg">
+        <a href="/sources" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Sources
         </a>
         <span aria-hidden="true">·</span>
-        <a href="/practice" className="underline underline-offset-2 hover:text-fg">
+        <a href="/practice" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg">
           Practice
         </a>
       </nav>
