@@ -1,5 +1,4 @@
 import type { Drug, Enzyme, EnzymeRole, ItemKind, PdFlag, Strength, SubstrateSensitivity } from "./types";
-import { CLINIC_BEERS, CLINIC_PREG_AVOID } from "./clinic";
 import { CLINIC_FORMULARY } from "./catalog-clinic";
 import { MODERN_FORMULARY } from "./catalog-modern";
 import { MODERN_WAVE2_FORMULARY } from "./catalog-modern-wave2";
@@ -11,13 +10,18 @@ import { MODERN_WAVE5_FORMULARY } from "./catalog-modern-wave5";
 import { MODERN_WAVE6_FORMULARY } from "./catalog-modern-wave6";
 import { MODERN_WAVE7_FORMULARY } from "./catalog-modern-wave7";
 import { MODERN_WAVE8_FORMULARY } from "./catalog-modern-wave8";
-import { hasDrugbank } from "./drugbank";
-import { hasPgx } from "./pgx";
-import { hasCite } from "./pubmed";
-import { hasStahl } from "./stahl";
-import { hasTdm } from "./tdm";
-import { MME_FACTOR } from "./mme";
 import { STREET_NAMES } from "./street-names";
+// Only the ids, not the side tables: see scripts/gen-catalog-flags.ts.
+import {
+  CITE_IDS,
+  CLINIC_BEERS_IDS,
+  CLINIC_PREG_AVOID_IDS,
+  DRUGBANK_IDS,
+  MME_IDS,
+  PGX_IDS,
+  STAHL_IDS,
+  TDM_IDS,
+} from "./catalog-flags";
 
 function sub(
   enzyme: Enzyme,
@@ -3326,24 +3330,24 @@ export function searchDrugs(query: string, excludeIds: string[] = []): Drug[] {
       .slice(0, 16);
   }
   if (q === "pgx" || q === "pharmgkb" || q === "cpic" || q === "clinpgx") {
-    return DRUGS.filter((d) => !excluded.has(d.id) && hasPgx(d.id)).slice(0, 16);
+    return DRUGS.filter((d) => !excluded.has(d.id) && PGX_IDS.has(d.id)).slice(0, 16);
   }
   if (q === "stahl") {
-    return DRUGS.filter((d) => !excluded.has(d.id) && hasStahl(d.id)).slice(0, 16);
+    return DRUGS.filter((d) => !excluded.has(d.id) && STAHL_IDS.has(d.id)).slice(0, 16);
   }
   if (q === "drugbank" || q === "db") {
-    return DRUGS.filter((d) => !excluded.has(d.id) && hasDrugbank(d.id)).slice(0, 16);
+    return DRUGS.filter((d) => !excluded.has(d.id) && DRUGBANK_IDS.has(d.id)).slice(0, 16);
   }
   if (q === "pubmed" || q === "pmid" || q === "cites" || q === "refs" || q === "papers") {
-    return DRUGS.filter((d) => !excluded.has(d.id) && hasCite(d.id)).slice(0, 16);
+    return DRUGS.filter((d) => !excluded.has(d.id) && CITE_IDS.has(d.id)).slice(0, 16);
   }
   if (q === "beers" || q === "geriatric") {
-    return CLINIC_BEERS.map((id) => DRUG_BY_ID[id])
+    return CLINIC_BEERS_IDS.map((id) => DRUG_BY_ID[id])
       .filter((d): d is Drug => Boolean(d) && !excluded.has(d.id))
       .slice(0, 16);
   }
   if (q === "pregnancy" || q === "pregnant" || q === "lactation" || q === "teratogen") {
-    return CLINIC_PREG_AVOID.map((id) => DRUG_BY_ID[id])
+    return CLINIC_PREG_AVOID_IDS.map((id) => DRUG_BY_ID[id])
       .filter((d): d is Drug => Boolean(d) && !excluded.has(d.id))
       .slice(0, 16);
   }
@@ -3360,7 +3364,7 @@ export function searchDrugs(query: string, excludeIds: string[] = []): Drug[] {
       .slice(0, 16);
   }
   if (q === "mme" || q === "morphine equivalent" || q === "morphine-equivalent" || q === "omed") {
-    return Object.keys(MME_FACTOR)
+    return MME_IDS
       .map((id) => DRUG_BY_ID[id])
       .filter((d): d is Drug => Boolean(d) && !excluded.has(d.id))
       .slice(0, 16);
@@ -3380,7 +3384,7 @@ export function searchDrugs(query: string, excludeIds: string[] = []): Drug[] {
       .slice(0, 16);
   }
   if (q === "tdm" || q === "levels" || q === "trough") {
-    return DRUGS.filter((d) => !excluded.has(d.id) && hasTdm(d.id)).slice(0, 16);
+    return DRUGS.filter((d) => !excluded.has(d.id) && TDM_IDS.has(d.id)).slice(0, 16);
   }
   if (
     q === "uds" ||
