@@ -9,6 +9,10 @@
  * 2026-11-07: route loaders split out of the entry, which fell to 387161 B raw /
  * 125706 B gzip; entry limit is now that +3%. Route heads and search parsers
  * land in the entry, so keep their imports light (see src/lib/learn/*-meta.ts).
+ * 2026-12-16: catalog.ts stopped importing whole side tables (tdm, pgx, stahl,
+ * pubmed, drugbank, clinic, mme) for its search shelves and reads the generated id
+ * lists in catalog-flags.ts instead. Catalog fell from 697764 B raw / 192581 B gzip
+ * to 527256 / 138032; limit is that +20%. Keep side tables out of catalog.ts.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
@@ -18,7 +22,7 @@ import assert from "node:assert/strict";
 const DIR = ".vercel/output/static/assets";
 const BUDGET = {
   index: { raw: 398_800, gzip: 129_500 },
-  catalog: { raw: 644_300, gzip: 179_700 },
+  catalog: { raw: 632_700, gzip: 165_600 },
 };
 const files = readdirSync(DIR);
 for (const [name, limit] of Object.entries(BUDGET)) {

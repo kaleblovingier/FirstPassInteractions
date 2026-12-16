@@ -38,8 +38,8 @@ export const NOT_AFFILIATED_LINE = "Not affiliated with or endorsed by FDA or NL
 export const NLM_ATTRIBUTION =
   "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.";
 
-/** WHOCC asks every use of ATC material to name it (atcddd.fhi.no/copyright_disclaimer). */
-export const ATC_CREDIT = "ATC classes: WHO Collaborating Centre for Drug Statistics Methodology, via NLM RxClass.";
+/** Where the desk's drug classes come from. FDA SPL only: WHO ATC is not shown (no commercial use). */
+export const CLASS_CREDIT = "Drug classes: FDA Structured Product Labeling (established pharmacologic class, mechanism, physiologic effect), via NLM RxClass.";
 
 /** PsychonautWiki text is CC BY-SA 4.0; the live extracts are shortened, so say so and keep the license. */
 export const PSYCHONAUTWIKI_CREDIT =

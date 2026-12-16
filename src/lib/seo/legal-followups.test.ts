@@ -90,16 +90,17 @@ describe("lost-key recovery wording", () => {
 
 describe("third-party credit lines", () => {
   it("carry the wording each source asks for and show where its data appears", async () => {
-    const { ATC_CREDIT, NLM_ATTRIBUTION, PSYCHONAUTWIKI_CREDIT, TRIPSIT_NOTE } = await import("@/lib/seo/legal");
+    const { CLASS_CREDIT, NLM_ATTRIBUTION, PSYCHONAUTWIKI_CREDIT, TRIPSIT_NOTE } = await import("@/lib/seo/legal");
     const { readFileSync } = await import("node:fs");
     assert.match(NLM_ATTRIBUTION, /^This product uses publicly available data from the U\.S\. National Library of Medicine \(NLM\), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product\.$/);
-    assert.match(ATC_CREDIT, /WHO Collaborating Centre for Drug Statistics Methodology/);
+    assert.match(CLASS_CREDIT, /FDA Structured Product Labeling/);
+    assert.doesNotMatch(CLASS_CREDIT, /ATC|WHO/);
     assert.match(PSYCHONAUTWIKI_CREDIT, /CC BY-SA 4\.0 \(https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/\)/);
     assert.match(PSYCHONAUTWIKI_CREDIT, /shortened/i);
     assert.match(TRIPSIT_NOTE, /combo\.tripsit\.me/);
     assert.match(TRIPSIT_NOTE, /quick overview and reference; do more individual research before making a decision/);
     const shown: Record<string, string[]> = {
-      "src/components/desk/rxnav.tsx": ["{ATC_CREDIT}", "{NLM_ATTRIBUTION}"],
+      "src/components/desk/rxnav.tsx": ["{CLASS_CREDIT}", "{NLM_ATTRIBUTION}"],
       "src/components/desk/dossier.tsx": ["{NLM_ATTRIBUTION}"],
       "src/components/desk/clinical.tsx": ["{PSYCHONAUTWIKI_CREDIT}", "{TRIPSIT_NOTE}"],
     };

@@ -41,6 +41,9 @@ export function GradeBasisRow({ basis, context }: { basis: GradeBasis; context?:
   );
 }
 
+/** WCAG 2.5.8: each link is at least 24px tall, so its target never overlaps a neighbour's. */
+const REFERENCE_LINK = "inline-flex min-h-6 items-center underline underline-offset-2 hover:text-fg";
+
 /** Shared reference cross-link strip for monograph top and footer navigation (hidden on print). */
 export function ReferenceNav({
   label = "Reference sections",
@@ -55,19 +58,19 @@ export function ReferenceNav({
     <nav aria-label={label} className={className} data-print-hide="">
       {includeClasses ? (
         <>
-          <a href="/classes" className="underline underline-offset-2 hover:text-fg">All classes</a>
+          <a href="/classes" className={REFERENCE_LINK}>All classes</a>
           <span aria-hidden="true">·</span>
         </>
       ) : null}
-      <a href="/pairs" className="underline underline-offset-2 hover:text-fg">All pairs</a>
+      <a href="/pairs" className={REFERENCE_LINK}>All pairs</a>
       <span aria-hidden="true">·</span>
-      <a href="/enzymes" className="underline underline-offset-2 hover:text-fg">Enzymes</a>
+      <a href="/enzymes" className={REFERENCE_LINK}>Enzymes</a>
       <span aria-hidden="true">·</span>
-      <a href="/glossary" className="underline underline-offset-2 hover:text-fg">Glossary</a>
+      <a href="/glossary" className={REFERENCE_LINK}>Glossary</a>
       <span aria-hidden="true">·</span>
-      <a href="/methodology" className="underline underline-offset-2 hover:text-fg">Methodology</a>
+      <a href="/methodology" className={REFERENCE_LINK}>Methodology</a>
       <span aria-hidden="true">·</span>
-      <a href="/sources" className="underline underline-offset-2 hover:text-fg">Sources</a>
+      <a href="/sources" className={REFERENCE_LINK}>Sources</a>
     </nav>
   );
 }

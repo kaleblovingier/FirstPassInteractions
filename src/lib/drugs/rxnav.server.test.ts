@@ -118,17 +118,17 @@ describe("rxnav.server - lookupInteractions scan", () => {
     assert.deepEqual(
       report.classes.map((c) => `${c.drug}|${c.source}|${c.className}`),
       [
-        "Warfarin|ATC|Antithrombotic agents",
         "Warfarin|FDASPL|Vitamin K Antagonist",
-        "Fluconazole|ATC|Antithrombotic agents",
         "Fluconazole|FDASPL|Vitamin K Antagonist",
       ],
     );
-    assert.equal(stub.urls.filter((u) => u.includes("rxclass")).length, 4);
+    assert.equal(stub.urls.filter((u) => u.includes("rxclass")).length, 2);
+    // WHO ATC may not be copied or distributed commercially, so the desk never asks RxClass for it.
+    assert.ok(!stub.urls.some((u) => u.includes("relaSource=ATC")));
 
     const again = await lookupInteractions(["fluconazole", "warfarin"]);
     assert.deepEqual(again, report, "a complete scan is cached under the sorted id set");
-    assert.equal(stub.urls.filter((u) => u.includes("rxclass")).length, 4);
+    assert.equal(stub.urls.filter((u) => u.includes("rxclass")).length, 2);
   });
 
   it("keeps the no-partner reason the desk softens when labels answer but name no partner", async () => {
