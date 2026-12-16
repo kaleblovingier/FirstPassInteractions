@@ -17,6 +17,13 @@ export interface Plan {
  * "pro" stays in the list for the 1-day preview and older keys (app labels,
  * Stripe pricing) — it is not sold as a separate tier on the Plans page.
  */
+/**
+ * The catalog size the Free plan advertises, rounded down to a hundred. Kept as a
+ * literal so the plans page doesn't pull the catalog chunk; plans-count.test.ts
+ * fails when the catalog outgrows it by 200 or shrinks below it.
+ */
+export const CATALOG_SEARCH_CLAIM = "1,900+";
+
 export const PLANS: Plan[] = [
   {
     id: "free",
@@ -26,7 +33,7 @@ export const PLANS: Plan[] = [
     yearly: 0,
     features: [
       "Up to five drugs on the desk",
-      "Search 1,700+ medicines and supplements",
+      `Search ${CATALOG_SEARCH_CLAIM} medicines and supplements`,
       "Interaction cards: how levels change and how effects can stack",
       "Drug identity cards (DrugBank), genetics teaching cards, and receptor teaching cards",
       "PubMed citation shelf (curated papers + live search)",
