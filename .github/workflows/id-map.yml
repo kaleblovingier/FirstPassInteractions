@@ -1,0 +1,50 @@
+name: id-map
+
+# Runs scripts/id-map.ts where the internet is reachable (RxNav, openFDA) and
+# uploads the filled drug-ids.json and review CSV as an artifact. It never
+# commits: a person checks the review CSV and commits the result.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/id-map.ts
+      - src/lib/drugs/id-map.ts
+      - .github/workflows/id-map.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: id-map-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/id-map.ts
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drug-ids
+          path: |
+            src/lib/drugs/reference/drug-ids.json
+            src/lib/drugs/reference/drug-ids-review.csv
+      # Cloud agents can read job logs but not download artifacts, so the same two
+      # files also go to the log as gzip+base64 between markers.
+      - name: Print results for agents
+        run: |
+          for f in src/lib/drugs/reference/drug-ids.json src/lib/drugs/reference/drug-ids-review.csv; do
+            echo "BEGIN-FILE $f"
+            gzip -9c "$f" | base64 -w0
+            echo
+            echo "END-FILE $f"
+          done
