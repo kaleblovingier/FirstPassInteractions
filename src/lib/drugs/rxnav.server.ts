@@ -20,7 +20,9 @@ const DRUG_CONCURRENCY = 4;
 const MAX_DRUGS = 8;
 const UA = "FirstPass/1.0 (educational CYP desk; FirstPassInteractions@gmail.com)";
 
-const CLASS_SOURCES = ["ATC", "FDASPL"] as const;
+// FDA SPL classes only (EPC, mechanism, physiologic effect). WHO ATC is left out on purpose:
+// WHOCC bars copying and distribution of ATC for commercial purposes (atcddd.fhi.no/copyright_disclaimer).
+const CLASS_SOURCES = ["FDASPL"] as const;
 type ClassSource = (typeof CLASS_SOURCES)[number];
 
 interface ClassRow {
@@ -37,7 +39,7 @@ interface DrugScan {
 }
 
 const NO_PARTNER_REASON =
-  "NLM retired the RxNav Interaction API in 2024. No partner name in the OpenFDA excerpt — FirstPass still owns the CYP/PD score. RxClass (ATC / FDA SPL) is below.";
+  "NLM retired the RxNav Interaction API in 2024. No partner name in the OpenFDA excerpt — FirstPass still owns the CYP/PD score. RxClass (FDA SPL classes) is below.";
 
 export const reportCache = new BoundedLRUCache<{ report: RxnavReport; complete: boolean }>(
   200,
@@ -89,7 +91,7 @@ function classRows(rxcui: string, source: ClassSource, signal: AbortSignal): Pro
   });
 }
 
-/** ATC and FDA SPL in parallel; a missing source is fine, the other still counts. */
+/** Each class source in parallel; a missing source is fine, the others still count. */
 async function fetchClasses(rxcui: string, drug: string, signal: AbortSignal) {
   const settled = await Promise.allSettled(CLASS_SOURCES.map((source) => classRows(rxcui, source, signal)));
   const hits: RxclassHit[] = [];
