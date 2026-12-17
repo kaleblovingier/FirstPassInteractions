@@ -70,6 +70,8 @@ test("history picks the highest version, whatever the order", () => {
   const h = parseHistory(history([3, "Jan 02, 2023"], [5, "Apr 30, 2026"], [4, "Feb 01, 2025"]));
   assert.deepEqual(h, { latest: { version: 5, published: "2026-04-30" }, versions: 3 });
   assert.equal(parseHistory({ data: [] }), null);
+  const nested = parseHistory({ metadata: { total_elements: 2 }, data: { setid: "x", history: [{ spl_version: "9", published_date: "Aug 13, 2026" }, { spl_version: "8", published_date: "Jan 01, 2026" }] } });
+  assert.deepEqual(nested, { latest: { version: 9, published: "2026-08-13" }, versions: 2 });
 });
 
 test("a changed answer shape throws instead of writing junk", () => {

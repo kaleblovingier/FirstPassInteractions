@@ -106,7 +106,7 @@ export class ShapeError extends Error {}
 /** `/spls.json` list: total count and the rows on this page. */
 export function parseSplList(json: unknown): { total: number; rows: Candidate[] } {
   const j = json as { metadata?: { total_elements?: unknown }; data?: unknown } | null;
-  if (!j || typeof j !== "object" || !Array.isArray(j.data)) throw new ShapeError("spls.json: no data array");
+  if (!j || typeof j !== "object" || !Array.isArray(j.data)) throw new ShapeError(`spls.json: no data array in ${JSON.stringify(json).slice(0, 300)}`);
   const rows: Candidate[] = [];
   for (const r of j.data as Array<Record<string, unknown>>) {
     const setid = typeof r.setid === "string" ? r.setid.toLowerCase() : "";
@@ -122,16 +122,19 @@ export function parseSplList(json: unknown): { total: number; rows: Candidate[] 
 /** `/spls/{setid}/history.json`: newest version, its date, and how many versions exist. */
 export function parseHistory(json: unknown): { latest: LabelVersion; versions: number } | null {
   const j = json as { metadata?: { total_elements?: unknown }; data?: unknown } | null;
-  if (!j || typeof j !== "object" || !Array.isArray(j.data)) throw new ShapeError("history.json: no data array");
+  // Seen both as `data: [...]` and as `data: { history: [...] }`.
+  const d = j && typeof j === "object" ? j.data : undefined;
+  const list = Array.isArray(d) ? d : Array.isArray((d as { history?: unknown } | undefined)?.history) ? (d as { history: unknown[] }).history : null;
+  if (!list) throw new ShapeError(`history.json: no version list in ${JSON.stringify(json).slice(0, 300)}`);
   let latest: LabelVersion | null = null;
-  for (const r of j.data as Array<Record<string, unknown>>) {
+  for (const r of list as Array<Record<string, unknown>>) {
     const version = toInt(r.spl_version);
     const published = normalizeDate(r.published_date);
     if (version === null || !published) throw new ShapeError(`history.json: bad row ${JSON.stringify(r).slice(0, 200)}`);
     if (!latest || version > latest.version) latest = { version, published };
   }
   if (!latest) return null;
-  return { latest, versions: toInt(j.metadata?.total_elements) ?? (j.data as unknown[]).length };
+  return { latest, versions: Math.max(toInt(j!.metadata?.total_elements) ?? 0, list.length) };
 }
 
 /** openFDA label search by set_id: version, effective date, boxed warning present. */
