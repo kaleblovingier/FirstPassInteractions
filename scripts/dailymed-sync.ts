@@ -15,7 +15,7 @@
  * Politeness: 2 workers, 300 ms pause after each call, retries with backoff on 429
  * and 5xx, and a plain User-Agent that names the tool and nothing else.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { DrugIdsFile } from "../src/lib/drugs/drug-ids";
 import {
@@ -66,7 +66,15 @@ const fetchJson: FetchJson = async (url) => {
 };
 
 const ids = JSON.parse(readFileSync(IDS, "utf8")) as DrugIdsFile;
-const previous = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, "utf8")) as DailyMedFile) : undefined;
+function readPrevious(): DailyMedFile | undefined {
+  try {
+    return JSON.parse(readFileSync(OUT, "utf8")) as DailyMedFile;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return undefined; // first run
+    throw e;
+  }
+}
+const previous = readPrevious();
 const targets = buildTargets(ids);
 console.log(`${targets.tracked.size} assigned labels, ${targets.coverage.length} drugs without one, ${targets.skipped} with no id`);
 
