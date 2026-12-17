@@ -61,6 +61,21 @@ jobs:
       - name: Sync tests
         run: npx tsx --test src/lib/drugs/dailymed-sync.test.ts
 
+      # Dry runs only: show how DailyMed's doctype filter changes the label count for
+      # a few OTC-heavy ingredients, so the "Rx label" reading can be checked in the log.
+      - name: Probe the doctype filter
+        if: github.event_name == 'pull_request' || inputs.dry_run
+        run: |
+          for d in loratadine guaifenesin cetirizine warfarin; do
+            u=$(jq -r --arg d "$d" '.rows[$d].unii // empty' src/lib/drugs/reference/drug-ids.json)
+            [ -n "$u" ] || continue
+            for t in "" "&doctype=34391-3" "&doctype=34390-5"; do
+              n=$(curl -s -A "FirstPass-DailyMed-Sync/1.0" "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?unii_code=$u&pagesize=1$t" | jq -r '.metadata.total_elements')
+              echo "probe $d unii=$u doctype=${t#&doctype=} total=$n"
+              sleep 0.5
+            done
+          done
+
       - name: Run the sync
         env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
@@ -68,6 +83,8 @@ jobs:
         run: |
           args=(--summary "$RUNNER_TEMP/summary.md")
           if [ -n "${LIMIT:-}" ]; then args+=(--limit "$LIMIT"); fi
+          # PR dry runs check the first 200 lookups; the rest keep the committed values.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then args+=(--limit 200); fi
           npx tsx scripts/dailymed-sync.ts "${args[@]}"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
           echo "----- summary -----"
