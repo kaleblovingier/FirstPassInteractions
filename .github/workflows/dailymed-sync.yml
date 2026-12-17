@@ -1,0 +1,119 @@
+name: dailymed-sync
+
+# Nightly DailyMed label sync (scripts/dailymed-sync.ts). Reads the drug ID map,
+# refreshes src/lib/drugs/reference/dailymed-labels.json and, when it changed,
+# force-pushes one commit to the bot branch automation/dailymed-sync and opens or
+# updates a draft PR into main. It never pushes to main and never merges.
+#
+# A pull request that touches the sync code runs the same lookups as a dry run:
+# no push, no PR, results in the job summary and the log.
+#
+# Opening the PR needs "Allow GitHub Actions to create and approve pull requests"
+# (Settings > Actions > General). Without it the branch is still pushed and the
+# job prints the compare link. A PR opened by this job gets no CI run of its own
+# (GitHub does not chain workflows from GITHUB_TOKEN); the job runs the sync tests
+# before pushing, and the file is data that no app code imports yet.
+on:
+  schedule:
+    - cron: "40 10 * * *" # 10:40 UTC, about 2:40 AM Pacific
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run the lookups but do not push or open a PR"
+        type: boolean
+        default: false
+      limit:
+        description: "Only the first N lookups (blank = all)"
+        required: false
+        default: ""
+  pull_request:
+    paths:
+      - scripts/dailymed-sync.ts
+      - src/lib/drugs/dailymed-sync.ts
+      - .github/workflows/dailymed-sync.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dailymed-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BOT_BRANCH: automation/dailymed-sync
+  DATA_FILE: src/lib/drugs/reference/dailymed-labels.json
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Sync tests
+        run: npx tsx --test src/lib/drugs/dailymed-sync.test.ts
+
+      - name: Run the sync
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=(--summary "$RUNNER_TEMP/summary.md")
+          if [ -n "${LIMIT:-}" ]; then args+=(--limit "$LIMIT"); fi
+          npx tsx scripts/dailymed-sync.ts "${args[@]}"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "----- summary -----"
+          cat "$RUNNER_TEMP/summary.md"
+
+      # Cloud agents can read job logs but not download artifacts, so on dry runs the
+      # data file also goes to the log as gzip+base64 between markers.
+      - name: Print results for agents
+        if: github.event_name == 'pull_request' || inputs.dry_run
+        run: |
+          echo "BEGIN-FILE $DATA_FILE"
+          gzip -9c "$DATA_FILE" | base64 -w0
+          echo
+          echo "END-FILE $DATA_FILE"
+
+      - name: Push to the bot branch and open or update the draft PR
+        if: github.event_name != 'pull_request' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- "$DATA_FILE" && git ls-files --error-unmatch "$DATA_FILE" >/dev/null 2>&1; then
+            echo "Data file matches main; nothing to propose."
+            exit 0
+          fi
+          # Skip the push when the bot branch already holds this exact file, so an
+          # unmerged PR does not get a fresh commit (and preview builds) every night.
+          if git fetch --quiet origin "$BOT_BRANCH" 2>/dev/null \
+             && git diff --quiet FETCH_HEAD -- "$DATA_FILE"; then
+            echo "Bot branch already has this data; not pushing."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B "$BOT_BRANCH"
+            git add "$DATA_FILE"
+            git commit -q -m "[dailymed-sync bot] DailyMed label sync $(date -u +%F)"
+            git push --force origin "$BOT_BRANCH"
+          fi
+          body="$RUNNER_TEMP/summary.md"
+          pr=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json number -q '.[0].number' || true)
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$body"
+            echo "Updated draft PR #$pr"
+          elif gh pr create --draft --base main --head "$BOT_BRANCH" \
+                 --title "DailyMed label sync (automated)" --body-file "$body"; then
+            echo "Opened draft PR"
+          else
+            echo "::warning::Could not open the PR. Turn on 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General, or open it by hand: https://github.com/${GITHUB_REPOSITORY}/compare/main...${BOT_BRANCH}"
+          fi
