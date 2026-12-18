@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -269,12 +269,12 @@
    "drugs": [
     "sebetralstat"
    ],
-   "versions": 3,
-   "version": 4,
-   "published": "2026-05-28",
+   "versions": 4,
+   "version": 5,
+   "published": "2026-12-17",
    "openfda": {
-    "version": 4,
-    "effective": "2026-04-01",
+    "version": 5,
+    "effective": "2026-12-15",
     "boxedWarning": false
    }
   },
@@ -1478,12 +1478,12 @@
    "drugs": [
     "centanafadine"
    ],
-   "versions": 1,
-   "version": 1,
-   "published": "2026-10-26",
+   "versions": 2,
+   "version": 2,
+   "published": "2026-12-17",
    "openfda": {
-    "version": 1,
-    "effective": "2026-07-31",
+    "version": 2,
+    "effective": "2026-10-16",
     "boxedWarning": true
    }
   },
@@ -3690,7 +3690,14 @@
   },
   "cobenfy": {
    "by": "rxcui",
-   "rx": "none"
+   "rx": [
+    {
+     "setid": "8f0e73bf-6025-44f6-ab64-0983322de0df",
+     "title": "COBENFY (XANOMELINE AND TROSPIUM CHLORIDE) CAPSULE, COATED PELLETS COBENFY (XANOMELINE AND TROSPIUM CHLORIDE) KIT [E.R. SQUIBB & SONS, L.L.C.]",
+     "version": 7,
+     "published": "2026-12-11"
+    }
+   ]
   },
   "cobicistat": {
    "by": "unii",
@@ -3702,8 +3709,8 @@
     {
      "setid": "c387579e-cee0-4334-bd1e-73f93ac1bde6",
      "title": "COTELLIC (COBIMETINIB) TABLET, FILM COATED [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-09-02"
+     "version": 25,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -4039,8 +4046,8 @@
     {
      "setid": "2950227c-6230-4ca4-a135-46e44d9424a0",
      "title": "DATROWAY (DATOPOTAMAB DERUXTECAN) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [DAIICHI SANKYO INC.]",
-     "version": 18,
-     "published": "2026-06-03"
+     "version": 19,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -4670,8 +4677,8 @@
     {
      "setid": "2483adba-fab6-4d1b-96c5-c195577ed071",
      "title": "HEMLIBRA (EMICIZUMAB) INJECTION, SOLUTION [GENENTECH, INC.]",
-     "version": 17,
-     "published": "2025-07-21"
+     "version": 18,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -6970,8 +6977,8 @@
     {
      "setid": "db730b06-6351-47fd-8183-e61e61bbead5",
      "title": "CAPLYTA (LUMATEPERONE) CAPSULE [INTRA-CELLULAR THERAPIES, INC]",
-     "version": 30,
-     "published": "2026-12-11"
+     "version": 31,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -8120,8 +8127,8 @@
     {
      "setid": "df12ceb2-5b4b-4ab5-a317-2a36bf2a3cda",
      "title": "GAZYVA (OBINUTUZUMAB) INJECTION, SOLUTION, CONCENTRATE [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-11-26"
+     "version": 25,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -10749,8 +10756,8 @@
     {
      "setid": "9001355e-003d-4d4e-b4ce-337e0fd14952",
      "title": "TALVEY (TALQUETAMAB-TGVS) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 6,
-     "published": "2026-10-26"
+     "version": 7,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -10806,8 +10813,8 @@
     {
      "setid": "54e0f974-ccee-44ea-9254-40e9883cee1e",
      "title": "TECVAYLI (TECLISTAMAB-CQYV) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 17,
-     "published": "2026-11-13"
+     "version": 18,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -11842,8 +11849,8 @@
     {
      "setid": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
      "title": "ERIVEDGE (VISMODEGIB) CAPSULE [GENENTECH, INC.]",
-     "version": 15,
-     "published": "2024-12-10"
+     "version": 16,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -11896,14 +11903,7 @@
   },
   "voxelotor": {
    "by": "unii",
-   "rx": [
-    {
-     "setid": "3c557fac-29ec-483f-b691-8a935d4decc3",
-     "title": "OXBRYTA (VOXELOTOR) TABLET, FILM COATED OXBRYTA (VOXELOTOR) TABLET, FOR SUSPENSION [GLOBAL BLOOD THERAPEUTICS, INC, A SUBSIDIARY OF PFIZER INC.]",
-     "version": 13,
-     "published": "2023-12-27"
-    }
-   ]
+   "rx": "none"
   },
   "voxilaprevir": {
    "by": "unii",
