@@ -10,9 +10,9 @@ name: dailymed-sync
 #
 # Opening the PR needs "Allow GitHub Actions to create and approve pull requests"
 # (Settings > Actions > General). Without it the branch is still pushed and the
-# job prints the compare link. A PR opened by this job gets no CI run of its own
-# (GitHub does not chain workflows from GITHUB_TOKEN); the job runs the sync tests
-# before pushing, and the file is data that no app code imports yet.
+# job prints the compare link. CI on bot-created PRs can require approval.
+# Only scheduled runs and non-dry manual runs on main can publish.
+# The read-only sync job runs tests before handing its output to the publish job.
 on:
   schedule:
     - cron: "40 10 * * *" # 10:40 UTC, about 2:40 AM Pacific
@@ -48,10 +48,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -100,12 +101,49 @@ jobs:
           echo
           echo "END-FILE $DATA_FILE"
 
+      - name: Stage publish inputs
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dailymed-publish"
+          cp -- "$DATA_FILE" "$RUNNER_TEMP/dailymed-publish/labels.json"
+          cp -- "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/dailymed-publish/summary.md"
+
+      - name: Upload publish inputs
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dailymed-publish
+          path: ${{ runner.temp }}/dailymed-publish/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  publish:
+    needs: sync
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Download publish inputs
+        uses: actions/download-artifact@v5
+        with:
+          name: dailymed-publish
+          path: ${{ runner.temp }}/dailymed-publish
+
       - name: Push to the bot branch and open or update the draft PR
-        if: github.event_name != 'pull_request' && !inputs.dry_run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          cp -- "$RUNNER_TEMP/dailymed-publish/labels.json" "$DATA_FILE"
           if git diff --quiet -- "$DATA_FILE" && git ls-files --error-unmatch "$DATA_FILE" >/dev/null 2>&1; then
             echo "Data file matches main; nothing to propose."
             exit 0
@@ -123,7 +161,7 @@ jobs:
             git commit -q -m "[dailymed-sync bot] DailyMed label sync $(date -u +%F)"
             git push --force origin "$BOT_BRANCH"
           fi
-          body="$RUNNER_TEMP/summary.md"
+          body="$RUNNER_TEMP/dailymed-publish/summary.md"
           pr=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json number -q '.[0].number' || true)
           if [ -n "$pr" ]; then
             gh pr edit "$pr" --body-file "$body"
