@@ -2,8 +2,9 @@ name: dailymed-sync
 
 # Nightly DailyMed label sync (scripts/dailymed-sync.ts). Reads the drug ID map,
 # refreshes src/lib/drugs/reference/dailymed-labels.json and, when it changed,
-# force-pushes one commit to the bot branch automation/dailymed-sync and opens or
-# updates a draft PR into main. It never pushes to main and never merges.
+# fast-forward pushes a commit to the bot branch automation/dailymed-sync and
+# opens or updates a draft PR into main. It never force-pushes, never pushes to
+# main, and never merges.
 #
 # A pull request that touches the sync code runs the same lookups as a dry run:
 # no push, no PR, results in the job summary and the log.
@@ -131,6 +132,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          # Full history so the bot branch can be merged with main and pushed
+          # as a fast-forward. A shallow checkout cannot prove ancestry.
+          fetch-depth: 0
 
       - name: Download publish inputs
         uses: actions/download-artifact@v5
@@ -143,23 +147,70 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cp -- "$RUNNER_TEMP/dailymed-publish/labels.json" "$DATA_FILE"
+          artifact="$RUNNER_TEMP/dailymed-publish/labels.json"
+          cp -- "$artifact" "$DATA_FILE"
           if git diff --quiet -- "$DATA_FILE" && git ls-files --error-unmatch "$DATA_FILE" >/dev/null 2>&1; then
             echo "Data file matches main; nothing to propose."
             exit 0
           fi
+
+          bot_exists=0
+          if git ls-remote --exit-code --heads origin "$BOT_BRANCH" >/dev/null; then
+            git fetch --quiet origin "$BOT_BRANCH"
+            bot_exists=1
+          fi
+
           # Skip the push when the bot branch already holds this exact file, so an
           # unmerged PR does not get a fresh commit (and preview builds) every night.
-          if git fetch --quiet origin "$BOT_BRANCH" 2>/dev/null \
-             && git diff --quiet FETCH_HEAD -- "$DATA_FILE"; then
+          if [ "$bot_exists" -eq 1 ] && git diff --quiet FETCH_HEAD -- "$DATA_FILE"; then
             echo "Bot branch already has this data; not pushing."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git checkout -B "$BOT_BRANCH"
-            git add "$DATA_FILE"
-            git commit -q -m "[dailymed-sync bot] DailyMed label sync $(date -u +%F)"
-            git push --force origin "$BOT_BRANCH"
+            # Drop the artifact copy so checkout of the bot branch is clean.
+            git checkout -- "$DATA_FILE"
+
+            # Recreating the branch from main makes a sibling of the current tip.
+            # That update is not a fast-forward, so a no-force-push rule rejects it.
+            # Commit on top of the existing bot branch instead, after bringing in
+            # main when the two have diverged.
+            if [ "$bot_exists" -eq 1 ]; then
+              git checkout -B "$BOT_BRANCH" FETCH_HEAD
+              git fetch --quiet origin main
+              if git merge-base --is-ancestor origin/main HEAD; then
+                echo "Bot branch already contains main."
+              elif git merge-base --is-ancestor HEAD origin/main; then
+                echo "Previous sync is already on main; fast-forwarding the bot branch."
+                git merge --ff-only origin/main
+              else
+                echo "main moved since the last sync; merging main into the bot branch."
+                if ! git merge --no-edit origin/main; then
+                  conflicted=$(git diff --name-only --diff-filter=U)
+                  if [ "$conflicted" = "$DATA_FILE" ]; then
+                    git checkout --ours -- "$DATA_FILE"
+                    git add -- "$DATA_FILE"
+                    git commit -q --no-edit
+                  else
+                    echo "Merge of main into $BOT_BRANCH conflicted:"
+                    printf '%s\n' "$conflicted"
+                    git merge --abort || true
+                    exit 1
+                  fi
+                fi
+              fi
+            else
+              git checkout -B "$BOT_BRANCH"
+            fi
+
+            cp -- "$artifact" "$DATA_FILE"
+            if git diff --quiet -- "$DATA_FILE"; then
+              echo "Data file already matches the bot branch after updating from main."
+            else
+              git add -- "$DATA_FILE"
+              git commit -q -m "[dailymed-sync bot] DailyMed label sync $(date -u +%F)"
+            fi
+            # Regular push: accepted only when it fast-forwards the remote branch.
+            git push origin "HEAD:refs/heads/$BOT_BRANCH"
           fi
           body="$RUNNER_TEMP/dailymed-publish/summary.md"
           pr=$(gh pr list --head "$BOT_BRANCH" --base main --state open --json number -q '.[0].number' || true)
