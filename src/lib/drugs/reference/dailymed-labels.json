@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-21",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -74,9 +74,9 @@
    "drugs": [
     "bictegravir-lenacapavir"
    ],
-   "versions": 1,
-   "version": 1,
-   "published": "2026-08-31",
+   "versions": 2,
+   "version": 2,
+   "published": "2026-12-18",
    "openfda": {
     "version": 1,
     "effective": "2026-08-27",
@@ -971,9 +971,9 @@
    "drugs": [
     "paltusotine"
    ],
-   "versions": 1,
-   "version": 3,
-   "published": "2025-10-03",
+   "versions": 2,
+   "version": 5,
+   "published": "2026-12-18",
    "openfda": {
     "version": 3,
     "effective": "2025-09-16",
@@ -4508,8 +4508,8 @@
     {
      "setid": "8baba4ea-2855-42fa-9bd9-5a7548d4cec3",
      "title": "IMFINZI (DURVALUMAB) INJECTION, SOLUTION [ASTRAZENECA PHARMACEUTICALS LP]",
-     "version": 35,
-     "published": "2026-11-27"
+     "version": 36,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -6690,8 +6690,8 @@
     {
      "setid": "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
      "title": "LENVIMA (LENVATINIB) CAPSULE LENVIMA (LENVATINIB) KIT [EISAI INC.]",
-     "version": 82,
-     "published": "2026-10-22"
+     "version": 83,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -6960,14 +6960,14 @@
     {
      "setid": "7ccda3ba-9c98-468d-83c6-7f0cc7c88c33",
      "title": "LULICONAZOLE CREAM [OCEANSIDE PHARMACEUTICALS]",
-     "version": 9,
-     "published": "2025-09-03"
+     "version": 10,
+     "published": "2026-12-18"
     },
     {
      "setid": "a7016010-ce43-4c09-8d21-aeb697ffed31",
      "title": "LUZU (LULICONAZOLE) CREAM [BAUSCH HEALTH US, LLC]",
-     "version": 13,
-     "published": "2025-09-03"
+     "version": 14,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -7822,8 +7822,8 @@
     {
      "setid": "ef653c36-dd4b-4e71-9d2d-40b8fea24b67",
      "title": "TYRUKO (NATALIZUMAB-SZTN) INJECTION [SANDOZ INC]",
-     "version": 13,
-     "published": "2026-01-23"
+     "version": 14,
+     "published": "2026-12-18"
     }
    ]
   },
