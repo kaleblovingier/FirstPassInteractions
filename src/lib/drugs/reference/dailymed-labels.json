@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -78,8 +78,8 @@
    "version": 2,
    "published": "2026-12-18",
    "openfda": {
-    "version": 1,
-    "effective": "2026-08-27",
+    "version": 2,
+    "effective": "2026-12-10",
     "boxedWarning": false
    }
   },
@@ -698,9 +698,9 @@
    "drugs": [
     "bictegravir"
    ],
-   "versions": 24,
-   "version": 27,
-   "published": "2026-12-04",
+   "versions": 25,
+   "version": 28,
+   "published": "2026-12-21",
    "openfda": {
     "version": 27,
     "effective": "2026-11-20",
@@ -975,8 +975,8 @@
    "version": 5,
    "published": "2026-12-18",
    "openfda": {
-    "version": 3,
-    "effective": "2025-09-16",
+    "version": 5,
+    "effective": "2026-12-11",
     "boxedWarning": false
    }
   },
@@ -4046,8 +4046,8 @@
     {
      "setid": "2950227c-6230-4ca4-a135-46e44d9424a0",
      "title": "DATROWAY (DATOPOTAMAB DERUXTECAN) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [DAIICHI SANKYO INC.]",
-     "version": 19,
-     "published": "2026-12-17"
+     "version": 20,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -5283,8 +5283,8 @@
     {
      "setid": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
      "title": "KERENDIA (FINERENONE) TABLET, FILM COATED KERENDIA (FINERENONE) TABLET [BAYER HEALTHCARE PHARMACEUTICALS INC.]",
-     "version": 15,
-     "published": "2026-09-29"
+     "version": 17,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -5702,8 +5702,8 @@
     {
      "setid": "1a28a3db-7880-4ac2-a2f2-2b4e362aafb6",
      "title": "DUVYZAT (GIVINOSTAT) SUSPENSION [ITALFARMACO SPA]",
-     "version": 4,
-     "published": "2026-11-23"
+     "version": 5,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -6087,8 +6087,8 @@
     {
      "setid": "efbdafa9-d18c-4e85-b4a2-1e620fc74e50",
      "title": "ZYDELIG (IDELALISIB) TABLET, FILM COATED [GILEAD SCIENCES, INC.]",
-     "version": 13,
-     "published": "2026-09-21"
+     "version": 14,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -6977,8 +6977,8 @@
     {
      "setid": "db730b06-6351-47fd-8183-e61e61bbead5",
      "title": "CAPLYTA (LUMATEPERONE) CAPSULE [INTRA-CELLULAR THERAPIES, INC]",
-     "version": 31,
-     "published": "2026-12-17"
+     "version": 32,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -7360,8 +7360,8 @@
     {
      "setid": "5ad333bd-845f-43f8-9ecf-43491f26c7c7",
      "title": "UVADEX (METHOXSALEN) INJECTION, SOLUTION [THERAKOS LLC]",
-     "version": 17,
-     "published": "2024-12-20"
+     "version": 19,
+     "published": "2026-12-21"
     },
     {
      "setid": "a6ec8292-9189-4ebd-862a-e1725eb29eef",
@@ -7718,8 +7718,8 @@
     {
      "setid": "6a2b6dc2-48bd-4da7-a611-bc6bae2893c8",
      "title": "LUNSUMIO VELO (MOSUNETUZUMAB) INJECTION [GENENTECH, INC.]",
-     "version": 4,
-     "published": "2026-07-02"
+     "version": 6,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -8142,14 +8142,14 @@
     {
      "setid": "9da42362-3bb5-4b83-b4bb-b59fd4e55f0d",
      "title": "OCREVUS (OCRELIZUMAB) INJECTION [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-05-20"
+     "version": 25,
+     "published": "2026-12-21"
     },
     {
      "setid": "b216af61-99d0-42a3-afc2-b5bf86df1ec0",
      "title": "OCREVUS ZUNOVO (OCRELIZUMAB AND HYALURONIDASE) INJECTION, SOLUTION [GENENTECH, INC.]",
-     "version": 13,
-     "published": "2026-09-28"
+     "version": 14,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -8224,8 +8224,8 @@
     {
      "setid": "01e15aee-40e0-23f3-537f-c96dd63e2cb1",
      "title": "STIOLTO RESPIMAT (TIOTROPIUM BROMIDE AND OLODATEROL) SPRAY, METERED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
-     "version": 16,
-     "published": "2025-07-16"
+     "version": 17,
+     "published": "2026-12-21"
     },
     {
      "setid": "5d9a5433-857e-44ea-b3d6-2a400ca0cef5",
@@ -8369,8 +8369,8 @@
     {
      "setid": "5e755c40-6e73-4572-b474-4d8a131693d1",
      "title": "KIMYRSA (ORITAVANCIN DIPHOSPHATE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [MELINTA THERAPEUTICS, LLC]",
-     "version": 7,
-     "published": "2025-12-22"
+     "version": 9,
+     "published": "2026-12-21"
     },
     {
      "setid": "ff09a726-9f9b-4e30-b509-396781293220",
@@ -10067,8 +10067,8 @@
     {
      "setid": "57a597d2-03f0-472e-b148-016d7169169d",
      "title": "TRODELVY (SACITUZUMAB GOVITECAN) POWDER, FOR SOLUTION [GILEAD SCIENCES, INC.]",
-     "version": 20,
-     "published": "2026-06-29"
+     "version": 21,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -10963,8 +10963,8 @@
     {
      "setid": "80a0f1b9-071a-47f5-9e67-32d638a669dc",
      "title": "TEPMETKO (TEPOTINIB HYDROCHLORIDE) TABLET [EMD SERONO, INC.]",
-     "version": 8,
-     "published": "2025-04-22"
+     "version": 9,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -11744,8 +11744,8 @@
     {
      "setid": "b118a40d-6b56-cee3-10f6-ded821a97018",
      "title": "VENCLEXTA (VENETOCLAX) KIT VENCLEXTA (VENETOCLAX) TABLET, FILM COATED [ABBVIE INC.]",
-     "version": 284,
-     "published": "2026-12-09"
+     "version": 285,
+     "published": "2026-12-21"
     }
    ]
   },
