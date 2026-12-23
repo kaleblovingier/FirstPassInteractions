@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -702,8 +702,8 @@
    "version": 28,
    "published": "2026-12-21",
    "openfda": {
-    "version": 27,
-    "effective": "2026-11-20",
+    "version": 28,
+    "effective": "2026-12-08",
     "boxedWarning": true
    }
   },
@@ -4893,8 +4893,8 @@
     {
      "setid": "b998ed05-94b0-47fd-b28f-cddd1e128fd8",
      "title": "AIMOVIG (ERENUMAB-AOOE) INJECTION AIMOVIG (ERENUMAB-AOOE) INJECTION, SOLUTION [AMGEN, INC]",
-     "version": 25,
-     "published": "2026-07-17"
+     "version": 27,
+     "published": "2026-12-22"
     }
    ]
   },
