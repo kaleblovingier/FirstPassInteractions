@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-25",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -74,12 +74,12 @@
    "drugs": [
     "bictegravir-lenacapavir"
    ],
-   "versions": 1,
-   "version": 1,
-   "published": "2026-08-31",
+   "versions": 2,
+   "version": 2,
+   "published": "2026-12-18",
    "openfda": {
-    "version": 1,
-    "effective": "2026-08-27",
+    "version": 2,
+    "effective": "2026-12-10",
     "boxedWarning": false
    }
   },
@@ -269,12 +269,12 @@
    "drugs": [
     "sebetralstat"
    ],
-   "versions": 3,
-   "version": 4,
-   "published": "2026-05-28",
+   "versions": 4,
+   "version": 5,
+   "published": "2026-12-17",
    "openfda": {
-    "version": 4,
-    "effective": "2026-04-01",
+    "version": 5,
+    "effective": "2026-12-15",
     "boxedWarning": false
    }
   },
@@ -555,12 +555,12 @@
    "drugs": [
     "momelotinib"
    ],
-   "versions": 9,
-   "version": 9,
-   "published": "2026-07-31",
+   "versions": 10,
+   "version": 10,
+   "published": "2026-12-24",
    "openfda": {
-    "version": 9,
-    "effective": "2026-07-20",
+    "version": 10,
+    "effective": "2026-12-18",
     "boxedWarning": false
    }
   },
@@ -698,12 +698,12 @@
    "drugs": [
     "bictegravir"
    ],
-   "versions": 24,
-   "version": 27,
-   "published": "2026-12-04",
+   "versions": 25,
+   "version": 28,
+   "published": "2026-12-21",
    "openfda": {
-    "version": 27,
-    "effective": "2026-11-20",
+    "version": 28,
+    "effective": "2026-12-08",
     "boxedWarning": true
    }
   },
@@ -711,12 +711,12 @@
    "drugs": [
     "mavacamten"
    ],
-   "versions": 10,
-   "version": 10,
-   "published": "2026-12-01",
+   "versions": 11,
+   "version": 11,
+   "published": "2026-12-24",
    "openfda": {
-    "version": 10,
-    "effective": "2026-09-30",
+    "version": 11,
+    "effective": "2026-12-18",
     "boxedWarning": true
    }
   },
@@ -841,12 +841,12 @@
    "drugs": [
     "vanzacaftor-tezacaftor-deutivacaftor"
    ],
-   "versions": 6,
-   "version": 9,
-   "published": "2026-09-02",
+   "versions": 7,
+   "version": 10,
+   "published": "2026-12-23",
    "openfda": {
-    "version": 9,
-    "effective": "2026-08-26",
+    "version": 10,
+    "effective": "2026-12-17",
     "boxedWarning": true
    }
   },
@@ -971,12 +971,12 @@
    "drugs": [
     "paltusotine"
    ],
-   "versions": 1,
-   "version": 3,
-   "published": "2025-10-03",
+   "versions": 2,
+   "version": 5,
+   "published": "2026-12-18",
    "openfda": {
-    "version": 3,
-    "effective": "2025-09-16",
+    "version": 5,
+    "effective": "2026-12-11",
     "boxedWarning": false
    }
   },
@@ -1478,12 +1478,12 @@
    "drugs": [
     "centanafadine"
    ],
-   "versions": 1,
-   "version": 1,
-   "published": "2026-10-26",
+   "versions": 2,
+   "version": 2,
+   "published": "2026-12-17",
    "openfda": {
-    "version": 1,
-    "effective": "2026-07-31",
+    "version": 2,
+    "effective": "2026-10-16",
     "boxedWarning": true
    }
   },
@@ -1657,8 +1657,8 @@
     {
      "setid": "3f6d6fcd-e9f9-42c8-bfa2-bb2cfc9ed258",
      "title": "CIBINQO (ABROCITINIB) TABLET, FILM COATED [PFIZER LABORATORIES DIV PFIZER INC]",
-     "version": 9,
-     "published": "2026-09-11"
+     "version": 10,
+     "published": "2026-12-23"
     }
    ]
   },
@@ -1942,8 +1942,8 @@
     {
      "setid": "638069a4-aee0-46c9-9e21-54ad449c163c",
      "title": "VIJOICE (ALPELISIB) TABLET VIJOICE (ALPELISIB) KIT VIJOICE (ALPELISIB) GRANULE [NOVARTIS PHARMACEUTICALS CORPORATION]",
-     "version": 11,
-     "published": "2026-10-29"
+     "version": 12,
+     "published": "2026-12-23"
     },
     {
      "setid": "b20b4e18-7a4b-4500-a08f-06c6dab0ee5b",
@@ -2005,8 +2005,8 @@
     {
      "setid": "9e58b045-e352-4f62-99bf-77fae1bebc69",
      "title": "RYBREVANT FASPRO (AMIVANTAMAB AND HYALURONIDASE-LPUJ (HUMAN RECOMBINANT)) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 7,
-     "published": "2026-11-09"
+     "version": 8,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -2765,8 +2765,8 @@
     {
      "setid": "6c3408ac-d401-4925-8a03-26591afbc240",
      "title": "MEKTOVI (BINIMETINIB) TABLET, FILM COATED [ARRAY BIOPHARMA INC.]",
-     "version": 12,
-     "published": "2025-03-24"
+     "version": 13,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -3029,9 +3029,9 @@
     },
     {
      "setid": "c0a58965-24c8-4f4e-ac71-9b36226c7b18",
-     "title": "OMCAZIO (CABOZANTINIB LAURYLSULFATE) CAPSULE [HANDA PHARMA]",
-     "version": 6,
-     "published": "2026-11-16"
+     "title": "OMCAZIO (CABOZANTINIB LAURYLSULFATE) CAPSULE [HANDA ONCOLOGY, LLC]",
+     "version": 7,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -3041,7 +3041,14 @@
   },
   "cagrilintide": {
    "by": "unii",
-   "rx": "none"
+   "rx": [
+    {
+     "setid": "74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+     "title": "GLEMWAY (SEMAGLUTIDE AND CAGRILINTIDE) INJECTION [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+     "version": 1,
+     "published": "2026-12-23"
+    }
+   ]
   },
   "calcifediol": {
    "by": "unii",
@@ -3532,8 +3539,8 @@
     {
      "setid": "ac6918ff-9dc3-40d9-8619-54b26e4bdfc8",
      "title": "NOVAREL (GONADOTROPHIN, CHORIONIC) KIT [FERRING PHARMACEUTICALS INC.]",
-     "version": 41,
-     "published": "2025-09-25"
+     "version": 43,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -3690,7 +3697,14 @@
   },
   "cobenfy": {
    "by": "rxcui",
-   "rx": "none"
+   "rx": [
+    {
+     "setid": "8f0e73bf-6025-44f6-ab64-0983322de0df",
+     "title": "COBENFY (XANOMELINE AND TROSPIUM CHLORIDE) CAPSULE, COATED PELLETS COBENFY (XANOMELINE AND TROSPIUM CHLORIDE) KIT [E.R. SQUIBB & SONS, L.L.C.]",
+     "version": 7,
+     "published": "2026-12-11"
+    }
+   ]
   },
   "cobicistat": {
    "by": "unii",
@@ -3702,8 +3716,8 @@
     {
      "setid": "c387579e-cee0-4334-bd1e-73f93ac1bde6",
      "title": "COTELLIC (COBIMETINIB) TABLET, FILM COATED [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-09-02"
+     "version": 25,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -4039,8 +4053,8 @@
     {
      "setid": "2950227c-6230-4ca4-a135-46e44d9424a0",
      "title": "DATROWAY (DATOPOTAMAB DERUXTECAN) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [DAIICHI SANKYO INC.]",
-     "version": 18,
-     "published": "2026-06-03"
+     "version": 20,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -4132,8 +4146,8 @@
     {
      "setid": "ff4d7258-5068-4cdf-9692-8cae04c3198e",
      "title": "SOTYKTU (DEUCRAVACITINIB) TABLET, FILM COATED [E.R. SQUIBB & SONS, L.L.C.]",
-     "version": 3,
-     "published": "2026-07-15"
+     "version": 4,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -4501,8 +4515,8 @@
     {
      "setid": "8baba4ea-2855-42fa-9bd9-5a7548d4cec3",
      "title": "IMFINZI (DURVALUMAB) INJECTION, SOLUTION [ASTRAZENECA PHARMACEUTICALS LP]",
-     "version": 35,
-     "published": "2026-11-27"
+     "version": 36,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -4670,8 +4684,8 @@
     {
      "setid": "2483adba-fab6-4d1b-96c5-c195577ed071",
      "title": "HEMLIBRA (EMICIZUMAB) INJECTION, SOLUTION [GENENTECH, INC.]",
-     "version": 17,
-     "published": "2025-07-21"
+     "version": 18,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -4886,8 +4900,8 @@
     {
      "setid": "b998ed05-94b0-47fd-b28f-cddd1e128fd8",
      "title": "AIMOVIG (ERENUMAB-AOOE) INJECTION AIMOVIG (ERENUMAB-AOOE) INJECTION, SOLUTION [AMGEN, INC]",
-     "version": 25,
-     "published": "2026-07-17"
+     "version": 27,
+     "published": "2026-12-22"
     }
    ]
   },
@@ -5160,8 +5174,8 @@
     {
      "setid": "f0f55a2a-4e0c-4cba-8571-03e1424486d7",
      "title": "INREBIC (FEDRATINIB HYDROCHLORIDE) CAPSULE [CELGENE CORPORATION]",
-     "version": 12,
-     "published": "2026-08-03"
+     "version": 13,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -5276,8 +5290,8 @@
     {
      "setid": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
      "title": "KERENDIA (FINERENONE) TABLET, FILM COATED KERENDIA (FINERENONE) TABLET [BAYER HEALTHCARE PHARMACEUTICALS INC.]",
-     "version": 15,
-     "published": "2026-09-29"
+     "version": 17,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -5695,8 +5709,8 @@
     {
      "setid": "1a28a3db-7880-4ac2-a2f2-2b4e362aafb6",
      "title": "DUVYZAT (GIVINOSTAT) SUSPENSION [ITALFARMACO SPA]",
-     "version": 4,
-     "published": "2026-11-23"
+     "version": 5,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -6080,8 +6094,8 @@
     {
      "setid": "efbdafa9-d18c-4e85-b4a2-1e620fc74e50",
      "title": "ZYDELIG (IDELALISIB) TABLET, FILM COATED [GILEAD SCIENCES, INC.]",
-     "version": 13,
-     "published": "2026-09-21"
+     "version": 14,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -6241,8 +6255,8 @@
     {
      "setid": "d70a39cc-de15-4c12-a1ec-8063b69ea0e1",
      "title": "AVONEX (INTERFERON BETA-1A) KIT AVONEX PEN (INTERFERON BETA-1A) INJECTION, SOLUTION AVONEX (INTERFERON BETA-1A) INJECTION, SOLUTION [BIOGEN INC.]",
-     "version": 23,
-     "published": "2025-11-28"
+     "version": 24,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -6683,8 +6697,8 @@
     {
      "setid": "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e",
      "title": "LENVIMA (LENVATINIB) CAPSULE LENVIMA (LENVATINIB) KIT [EISAI INC.]",
-     "version": 82,
-     "published": "2026-10-22"
+     "version": 83,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -6953,14 +6967,14 @@
     {
      "setid": "7ccda3ba-9c98-468d-83c6-7f0cc7c88c33",
      "title": "LULICONAZOLE CREAM [OCEANSIDE PHARMACEUTICALS]",
-     "version": 9,
-     "published": "2025-09-03"
+     "version": 11,
+     "published": "2026-12-23"
     },
     {
      "setid": "a7016010-ce43-4c09-8d21-aeb697ffed31",
      "title": "LUZU (LULICONAZOLE) CREAM [BAUSCH HEALTH US, LLC]",
-     "version": 13,
-     "published": "2025-09-03"
+     "version": 14,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -6970,8 +6984,8 @@
     {
      "setid": "db730b06-6351-47fd-8183-e61e61bbead5",
      "title": "CAPLYTA (LUMATEPERONE) CAPSULE [INTRA-CELLULAR THERAPIES, INC]",
-     "version": 30,
-     "published": "2026-12-11"
+     "version": 32,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -7353,8 +7367,8 @@
     {
      "setid": "5ad333bd-845f-43f8-9ecf-43491f26c7c7",
      "title": "UVADEX (METHOXSALEN) INJECTION, SOLUTION [THERAKOS LLC]",
-     "version": 17,
-     "published": "2024-12-20"
+     "version": 19,
+     "published": "2026-12-21"
     },
     {
      "setid": "a6ec8292-9189-4ebd-862a-e1725eb29eef",
@@ -7711,8 +7725,8 @@
     {
      "setid": "6a2b6dc2-48bd-4da7-a611-bc6bae2893c8",
      "title": "LUNSUMIO VELO (MOSUNETUZUMAB) INJECTION [GENENTECH, INC.]",
-     "version": 4,
-     "published": "2026-07-02"
+     "version": 6,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -7815,8 +7829,8 @@
     {
      "setid": "ef653c36-dd4b-4e71-9d2d-40b8fea24b67",
      "title": "TYRUKO (NATALIZUMAB-SZTN) INJECTION [SANDOZ INC]",
-     "version": 13,
-     "published": "2026-01-23"
+     "version": 14,
+     "published": "2026-12-18"
     }
    ]
   },
@@ -8120,8 +8134,8 @@
     {
      "setid": "df12ceb2-5b4b-4ab5-a317-2a36bf2a3cda",
      "title": "GAZYVA (OBINUTUZUMAB) INJECTION, SOLUTION, CONCENTRATE [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-11-26"
+     "version": 25,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -8135,14 +8149,14 @@
     {
      "setid": "9da42362-3bb5-4b83-b4bb-b59fd4e55f0d",
      "title": "OCREVUS (OCRELIZUMAB) INJECTION [GENENTECH, INC.]",
-     "version": 24,
-     "published": "2026-05-20"
+     "version": 25,
+     "published": "2026-12-21"
     },
     {
      "setid": "b216af61-99d0-42a3-afc2-b5bf86df1ec0",
      "title": "OCREVUS ZUNOVO (OCRELIZUMAB AND HYALURONIDASE) INJECTION, SOLUTION [GENENTECH, INC.]",
-     "version": 13,
-     "published": "2026-09-28"
+     "version": 14,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -8217,8 +8231,8 @@
     {
      "setid": "01e15aee-40e0-23f3-537f-c96dd63e2cb1",
      "title": "STIOLTO RESPIMAT (TIOTROPIUM BROMIDE AND OLODATEROL) SPRAY, METERED [BOEHRINGER INGELHEIM PHARMACEUTICALS, INC.]",
-     "version": 16,
-     "published": "2025-07-16"
+     "version": 17,
+     "published": "2026-12-21"
     },
     {
      "setid": "5d9a5433-857e-44ea-b3d6-2a400ca0cef5",
@@ -8362,8 +8376,8 @@
     {
      "setid": "5e755c40-6e73-4572-b474-4d8a131693d1",
      "title": "KIMYRSA (ORITAVANCIN DIPHOSPHATE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [MELINTA THERAPEUTICS, LLC]",
-     "version": 7,
-     "published": "2025-12-22"
+     "version": 9,
+     "published": "2026-12-21"
     },
     {
      "setid": "ff09a726-9f9b-4e30-b509-396781293220",
@@ -9391,8 +9405,8 @@
     {
      "setid": "c6c7c39e-e510-4f4a-bf7a-926f0e075d3a",
      "title": "PROTRIPTYLINE HYDROCHLORIDE TABLET, FILM COATED [EPIC PHARMA, LLC]",
-     "version": 10,
-     "published": "2023-12-21"
+     "version": 11,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -9636,8 +9650,8 @@
     {
      "setid": "c0978fa8-53ff-4ca2-82a7-567fd3e958ca",
      "title": "VEKLURY (REMDESIVIR) INJECTION VEKLURY (REMDESIVIR) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [GILEAD SCIENCES, INC.]",
-     "version": 24,
-     "published": "2026-08-07"
+     "version": 25,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -9651,8 +9665,8 @@
     {
      "setid": "4e1838f2-b999-41a7-a761-d94f09aa531f",
      "title": "BYFAVO (REMIMAZOLAM BESYLATE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION [ACACIA PHARMA, LTD.]",
-     "version": 9,
-     "published": "2025-02-28"
+     "version": 10,
+     "published": "2026-12-23"
     }
    ]
   },
@@ -9890,8 +9904,8 @@
     {
      "setid": "6b2f9446-fb23-4741-b73a-5a2f993733c3",
      "title": "LITFULO (RITLECITINIB) CAPSULE [PFIZER LABORATORIES DIV PFIZER INC]",
-     "version": 6,
-     "published": "2026-06-22"
+     "version": 7,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -10035,14 +10049,14 @@
     {
      "setid": "24da5509-6631-4795-9d42-273faecd08e7",
      "title": "OPZELURA (RUXOLITINIB) CREAM [INCYTE CORPORATION]",
-     "version": 14,
-     "published": "2026-07-15"
+     "version": 15,
+     "published": "2026-12-24"
     },
     {
      "setid": "f1c82580-87ae-11e0-bc84-0002a5d5c51b",
      "title": "JAKAFI (RUXOLITINIB) TABLET JAKAFI XR (RUXOLITINIB) TABLET, EXTENDED RELEASE [INCYTE CORPORATION]",
-     "version": 42,
-     "published": "2026-08-03"
+     "version": 43,
+     "published": "2026-12-24"
     }
    ]
   },
@@ -10060,8 +10074,8 @@
     {
      "setid": "57a597d2-03f0-472e-b148-016d7169169d",
      "title": "TRODELVY (SACITUZUMAB GOVITECAN) POWDER, FOR SOLUTION [GILEAD SCIENCES, INC.]",
-     "version": 20,
-     "published": "2026-06-29"
+     "version": 21,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -10749,8 +10763,8 @@
     {
      "setid": "9001355e-003d-4d4e-b4ce-337e0fd14952",
      "title": "TALVEY (TALQUETAMAB-TGVS) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 6,
-     "published": "2026-10-26"
+     "version": 7,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -10806,8 +10820,8 @@
     {
      "setid": "54e0f974-ccee-44ea-9254-40e9883cee1e",
      "title": "TECVAYLI (TECLISTAMAB-CQYV) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 17,
-     "published": "2026-11-13"
+     "version": 18,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -10956,8 +10970,8 @@
     {
      "setid": "80a0f1b9-071a-47f5-9e67-32d638a669dc",
      "title": "TEPMETKO (TEPOTINIB HYDROCHLORIDE) TABLET [EMD SERONO, INC.]",
-     "version": 8,
-     "published": "2025-04-22"
+     "version": 9,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -11737,8 +11751,8 @@
     {
      "setid": "b118a40d-6b56-cee3-10f6-ded821a97018",
      "title": "VENCLEXTA (VENETOCLAX) KIT VENCLEXTA (VENETOCLAX) TABLET, FILM COATED [ABBVIE INC.]",
-     "version": 284,
-     "published": "2026-12-09"
+     "version": 285,
+     "published": "2026-12-21"
     }
    ]
   },
@@ -11842,8 +11856,8 @@
     {
      "setid": "eb368bb6-80e3-4df9-8a85-91df0a2ada6a",
      "title": "ERIVEDGE (VISMODEGIB) CAPSULE [GENENTECH, INC.]",
-     "version": 15,
-     "published": "2024-12-10"
+     "version": 16,
+     "published": "2026-12-17"
     }
    ]
   },
@@ -11896,14 +11910,7 @@
   },
   "voxelotor": {
    "by": "unii",
-   "rx": [
-    {
-     "setid": "3c557fac-29ec-483f-b691-8a935d4decc3",
-     "title": "OXBRYTA (VOXELOTOR) TABLET, FILM COATED OXBRYTA (VOXELOTOR) TABLET, FOR SUSPENSION [GLOBAL BLOOD THERAPEUTICS, INC, A SUBSIDIARY OF PFIZER INC.]",
-     "version": 13,
-     "published": "2023-12-27"
-    }
-   ]
+   "rx": "none"
   },
   "voxilaprevir": {
    "by": "unii",
