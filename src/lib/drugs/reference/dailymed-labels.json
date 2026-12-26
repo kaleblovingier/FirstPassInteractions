@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -1651,8 +1651,8 @@
     {
      "setid": "16c12a56-4550-414b-ac9d-b785b41fea6b",
      "title": "CIBINQO (ABROCITINIB) TABLET, FILM COATED [U.S. PHARMACEUTICALS]",
-     "version": 7,
-     "published": "2026-10-26"
+     "version": 8,
+     "published": "2026-12-25"
     },
     {
      "setid": "3f6d6fcd-e9f9-42c8-bfa2-bb2cfc9ed258",
@@ -3157,8 +3157,8 @@
     {
      "setid": "2348f06e-8004-4040-832e-e9e86a39f905",
      "title": "CABLIVI (CAPLACIZUMAB) KIT [GENZYME CORPORATION]",
-     "version": 18,
-     "published": "2026-04-28"
+     "version": 19,
+     "published": "2026-12-25"
     }
    ]
   },
@@ -6667,8 +6667,8 @@
     {
      "setid": "7074cb65-77b3-45d2-8e8d-da8dc0f70bfd",
      "title": "DAYVIGO (LEMBOREXANT) TABLET, FILM COATED [EISAI INC.]",
-     "version": 39,
-     "published": "2025-03-03"
+     "version": 40,
+     "published": "2026-12-25"
     }
    ]
   },
@@ -6871,8 +6871,8 @@
     {
      "setid": "4bba538b-cf7c-4310-ae8f-cb711ed21bcc",
      "title": "SOLIQUA 100/33 (INSULIN GLARGINE AND LIXISENATIDE) INJECTION, SOLUTION [SANOFI-AVENTIS U.S. LLC]",
-     "version": 25,
-     "published": "2026-03-20"
+     "version": 26,
+     "published": "2026-12-25"
     }
    ]
   },
@@ -11725,8 +11725,8 @@
     {
      "setid": "6e94621c-1a95-4af9-98d1-52b9e6f1949c",
      "title": "ENTYVIO (VEDOLIZUMAB) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION ENTYVIO PEN (VEDOLIZUMAB) INJECTION, SOLUTION ENTYVIO (VEDOLIZUMAB) INJECTION, SOLUTION [TAKEDA PHARMACEUTICALS AMERICA, INC.]",
-     "version": 26,
-     "published": "2026-05-13"
+     "version": 27,
+     "published": "2026-12-25"
     }
    ]
   },
