@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-29",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -8365,8 +8365,8 @@
     {
      "setid": "8ac446c5-feba-474f-a103-23facb9b5c62",
      "title": "FOUNDAYO (ORFORGLIPRON) TABLET, FILM COATED [ELI LILLY AND COMPANY]",
-     "version": 10,
-     "published": "2026-08-13"
+     "version": 12,
+     "published": "2026-12-28"
     }
    ]
   },
