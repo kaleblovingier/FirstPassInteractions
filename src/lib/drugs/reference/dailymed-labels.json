@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -35,9 +35,9 @@
    "drugs": [
     "dofetilide"
    ],
-   "versions": 21,
-   "version": 30,
-   "published": "2026-04-22",
+   "versions": 22,
+   "version": 31,
+   "published": "2026-12-29",
    "openfda": {
     "version": 30,
     "effective": "2026-04-21",
@@ -2497,8 +2497,8 @@
     {
      "setid": "1534c9ae-4948-4cf4-9f66-222a99db6d0e",
      "title": "SIRTURO (BEDAQUILINE FUMARATE) TABLET [JANSSEN PRODUCTS, LP]",
-     "version": 33,
-     "published": "2025-11-17"
+     "version": 34,
+     "published": "2026-12-29"
     }
    ]
   },
@@ -3988,8 +3988,8 @@
     {
      "setid": "4bb241af-4299-4373-8762-2d6709515db0",
      "title": "DARZALEX FASPRO (DARATUMUMAB AND HYALURONIDASE-FIHJ (HUMAN RECOMBINANT)) INJECTION [JANSSEN BIOTECH, INC.]",
-     "version": 34,
-     "published": "2026-10-14"
+     "version": 35,
+     "published": "2026-12-29"
     },
     {
      "setid": "a4d0efe9-5e54-467e-9eb4-56fa7d53b60b",
@@ -10616,8 +10616,8 @@
     {
      "setid": "20293943-46ff-4345-1aa4-929b4e017a25",
      "title": "SUFENTANIL CITRATE INJECTION, SOLUTION [HOSPIRA, INC.]",
-     "version": 32,
-     "published": "2026-06-03"
+     "version": 33,
+     "published": "2026-12-29"
     },
     {
      "setid": "95e639db-1ca3-4328-b347-7ea348f6cc72",
