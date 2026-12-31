@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -39,8 +39,8 @@
    "version": 31,
    "published": "2026-12-29",
    "openfda": {
-    "version": 30,
-    "effective": "2026-04-21",
+    "version": 31,
+    "effective": "2026-12-28",
     "boxedWarning": true
    }
   },
@@ -1023,12 +1023,12 @@
    "drugs": [
     "acoramidis"
    ],
-   "versions": 6,
-   "version": 8,
-   "published": "2026-07-03",
+   "versions": 7,
+   "version": 9,
+   "published": "2026-12-30",
    "openfda": {
-    "version": 8,
-    "effective": "2026-06-29",
+    "version": 9,
+    "effective": "2026-12-22",
     "boxedWarning": false
    }
   },
@@ -4540,8 +4540,8 @@
     {
      "setid": "1fa1aa80-1c59-44d4-9841-b6c52882651b",
      "title": "EPYSQLI (ECULIZUMAB-AAGH) INJECTION, SOLUTION [TEVA PHARMACEUTICALS USA, INC.]",
-     "version": 5,
-     "published": "2026-07-14"
+     "version": 6,
+     "published": "2026-12-30"
     },
     {
      "setid": "ebcd67fa-b4d1-4a22-b33d-ee8bf6b9c722",
@@ -6635,8 +6635,8 @@
     {
      "setid": "9d1ff786-e577-410a-a273-c4d7d0e4e975",
      "title": "LEQEMBI (LECANEMAB) INJECTION, SOLUTION LECANEMAB AUTOINJECTOR (LECANEMAB-IRMB) INJECTION, SOLUTION [EISAI INC.]",
-     "version": 24,
-     "published": "2026-07-27"
+     "version": 29,
+     "published": "2026-12-30"
     }
    ]
   },
