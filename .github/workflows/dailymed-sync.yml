@@ -137,7 +137,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download publish inputs
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: dailymed-publish
           path: ${{ runner.temp }}/dailymed-publish
