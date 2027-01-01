@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "sources": [
   "DailyMed SPL web services v2 (dailymed.nlm.nih.gov), U.S. National Library of Medicine. NLM does not endorse this product.",
   "openFDA drug label endpoint (open.fda.gov), CC0. Used only for the boxed-warning flag."
@@ -230,9 +230,9 @@
    "drugs": [
     "vortioxetine"
    ],
-   "versions": 16,
-   "version": 18,
-   "published": "2025-03-11",
+   "versions": 17,
+   "version": 20,
+   "published": "2026-12-31",
    "openfda": {
     "version": 18,
     "effective": "2025-03-05",
@@ -5114,12 +5114,6 @@
   "exenatide": {
    "by": "unii",
    "rx": [
-    {
-     "setid": "53d03c03-ebf7-418d-88a8-533eabd2ee4f",
-     "title": "BYETTA (EXENATIDE) INJECTION [ASTRAZENECA PHARMACEUTICALS LP]",
-     "version": 26,
-     "published": "2025-09-08"
-    },
     {
      "setid": "c621d002-b7bf-4f3a-af68-4f70fd298d05",
      "title": "BYETTA (EXENATIDE) INJECTION [PHYSICIANS TOTAL CARE, INC.]",
